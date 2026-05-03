@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Algonive Task Manager - Command your cosmos. The most powerful space-themed task management system.">
+    <title>Algonive — Command Your Cosmos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<!-- ===== SPACE BACKGROUND ===== -->
+<div class="l-bg">
+    <canvas id="l-stars"></canvas>
+    <div class="l-nebula l-neb1"></div>
+    <div class="l-nebula l-neb2"></div>
+    <div class="l-nebula l-neb3"></div>
+    <div class="l-earth"></div>
+    <div class="l-lightning-wrap">
+        <svg id="l-bolt-svg" class="l-bolt-svg" viewBox="0 0 400 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path id="l-bolt-main" d="" stroke="url(#lbg1)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path id="l-bolt-br1"  d="" stroke="url(#lbg2)" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <defs>
+                <linearGradient id="lbg1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.95"/>
+                    <stop offset="25%"  stop-color="#e879f9" stop-opacity="1"/>
+                    <stop offset="65%"  stop-color="#7c3aed" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.2"/>
+                </linearGradient>
+                <linearGradient id="lbg2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%"   stop-color="#c084fc" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#6366f1" stop-opacity="0.1"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+    <div class="l-scan"></div>
+    <!-- Floating orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav class="l-nav" id="l-nav">
+    <div class="l-nav-inner">
+        <div class="l-logo">
+            <div class="l-logo-orb">
+                <span class="l-logo-bolt">⚡</span>
+                <div class="l-logo-ring"></div>
+            </div>
+            <div class="l-logo-text">
+                <span class="l-logo-brand">ALGONIVE</span>
+                <span class="l-logo-sub">TASK MANAGER</span>
+            </div>
+        </div>
+        <div class="l-nav-links">
+            <a href="#features" class="l-nav-link">Features</a>
+            <a href="#how" class="l-nav-link">How It Works</a>
+            <a href="dashboard.html" class="l-cta-nav">
+                <span>Launch App</span>
+                <span class="cta-arrow">→</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="l-hero" id="hero">
+    <div class="l-hero-inner">
+        <div class="l-badge reveal">
+            <span class="badge-dot"></span>
+            <span>Fully Dynamic · Offline Ready · Zero Setup</span>
+        </div>
+        <h1 class="l-h1 reveal">
+            Command Your<br>
+            <span class="gradient-text" id="typewriter-word">Cosmos</span>
+        </h1>
+        <p class="l-subtitle reveal" id="l-subtitle">The most powerful space-themed task management system. Track deadlines, manage priorities, and conquer your goals — one orbit at a time.</p>
+        <div class="l-hero-actions reveal">
+            <a href="dashboard.html" class="l-btn-primary" id="launch-btn">
+                <span class="btn-glow-ring"></span>
+                <span class="l-btn-icon">⚡</span>
+                <span>Launch Task Manager</span>
+                <span class="l-btn-arrow">→</span>
+            </a>
+            <a href="#features" class="l-btn-ghost">
+                <span>Explore Features</span>
+                <span>↓</span>
+            </a>
+        </div>
+        <!-- Hero metrics -->
+        <div class="l-hero-metrics reveal">
+            <div class="metric">
+                <span class="metric-num" data-target="12">0</span>
+                <span class="metric-label">Sample Tasks</span>
+            </div>
+            <div class="metric-div"></div>
+            <div class="metric">
+                <span class="metric-num" data-target="6">0</span>
+                <span class="metric-label">Smart Filters</span>
+            </div>
+            <div class="metric-div"></div>
+            <div class="metric">
+                <span class="metric-num" data-target="100">0</span><span class="metric-pct">%</span>
+                <span class="metric-label">Local & Private</span>
+            </div>
+            <div class="metric-div"></div>
+            <div class="metric">
+                <span class="metric-num" data-target="0">0</span>
+                <span class="metric-label">Server Needed</span>
+            </div>
+        </div>
+    </div>
+    <!-- Scroll cue -->
+    <div class="scroll-cue">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+    </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="l-section" id="features">
+    <div class="l-section-inner">
+        <div class="l-section-label reveal">WHAT'S INSIDE</div>
+        <h2 class="l-h2 reveal">Everything you need to<br><span class="gradient-text">stay in orbit</span></h2>
+        <p class="l-section-sub reveal">No accounts, no subscriptions — just open and launch.</p>
+
+        <div class="feat-grid">
+            <div class="feat-card reveal fc-purple">
+                <div class="fc-icon">📋</div>
+                <h3>Create Tasks</h3>
+                <p>Add tasks with titles, descriptions, priority levels, due dates, and custom tags in seconds.</p>
+                <div class="fc-glow"></div>
+            </div>
+            <div class="feat-card reveal fc-blue">
+                <div class="fc-icon">⏰</div>
+                <h3>Smart Deadlines</h3>
+                <p>Set precise due dates & times. The app tracks overdue, today, and upcoming tasks automatically.</p>
+                <div class="fc-glow"></div>
+            </div>
+            <div class="feat-card reveal fc-green">
+                <div class="fc-icon">✅</div>
+                <h3>Track Progress</h3>
+                <p>Mark tasks complete, view live progress bars, and watch your stats dashboard update in real time.</p>
+                <div class="fc-glow"></div>
+            </div>
+            <div class="feat-card reveal fc-yellow">
+                <div class="fc-icon">🔔</div>
+                <h3>Reminders</h3>
+                <p>Get a banner alert automatically when any task deadline is approaching within 2 hours.</p>
+                <div class="fc-glow"></div>
+            </div>
+            <div class="feat-card reveal fc-cyan">
+                <div class="fc-icon">🔍</div>
+                <h3>Filter & Search</h3>
+                <p>6 smart filter tabs with live counts. Search across titles, descriptions, and tags instantly.</p>
+                <div class="fc-glow"></div>
+            </div>
+            <div class="feat-card reveal fc-pink">
+                <div class="fc-icon">💾</div>
+                <h3>Persistent Storage</h3>
+                <p>All tasks are saved automatically in your browser's local storage — zero data loss, zero login.</p>
+                <div class="fc-glow"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="l-section l-how" id="how">
+    <div class="l-section-inner">
+        <div class="l-section-label reveal">HOW IT WORKS</div>
+        <h2 class="l-h2 reveal">Three steps to<br><span class="gradient-text">mission control</span></h2>
+
+        <div class="how-steps">
+            <div class="how-step reveal">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                    <h3>Open the App</h3>
+                    <p>Click "Launch Task Manager" — no installation, no account. Opens instantly in your browser.</p>
+                </div>
+                <div class="step-line"></div>
+            </div>
+            <div class="how-step reveal">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                    <h3>Add Your Tasks</h3>
+                    <p>Fill in the title, description, due date, priority, and tags. Hit Launch Task to save it.</p>
+                </div>
+                <div class="step-line"></div>
+            </div>
+            <div class="how-step reveal">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                    <h3>Track & Conquer</h3>
+                    <p>Filter, sort, edit, complete tasks. Watch your dashboard stats update live as you work.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="l-cta-section">
+    <div class="l-cta-inner reveal">
+        <div class="cta-orb">⚡</div>
+        <div class="cta-text">
+            <h2>Ready to launch?</h2>
+            <p>Your task command centre is one click away.</p>
+        </div>
+        <a href="dashboard.html" class="l-btn-primary l-btn-lg">
+            <span class="btn-glow-ring"></span>
+            <span class="l-btn-icon">🚀</span>
+            <span>Open Task Manager</span>
+            <span class="l-btn-arrow">→</span>
+        </a>
+    </div>
+    <div class="cta-bg-glow"></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="l-footer">
+    <div class="l-footer-inner">
+        <div class="l-footer-brand">
+            <div class="l-footer-orb">⚡</div>
+            <div>
+                <div class="l-footer-name">ALGONIVE TASK MANAGER</div>
+                <div class="l-footer-sub">Manage your orbit. Conquer your cosmos.</div>
+            </div>
+        </div>
+        <div class="l-footer-links">
+            <a href="#hero" class="l-footer-link">Home</a>
+            <a href="#features" class="l-footer-link">Features</a>
+            <a href="#how" class="l-footer-link">How It Works</a>
+            <a href="dashboard.html" class="l-footer-link l-footer-cta">Launch App ⚡</a>
+        </div>
+        <div class="l-footer-copy">
+            Built with ⚡ by <strong>Algonive</strong> &nbsp;·&nbsp; <span id="l-year"></span>
+        </div>
+    </div>
+    <div class="l-footer-glow"></div>
+</footer>
+
+<script src="landing.js"></script>
+</body>
+</html>

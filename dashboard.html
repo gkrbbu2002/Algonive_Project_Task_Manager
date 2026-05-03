@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Algonive Task Manager - A stunning space-themed task management system with deadline reminders and persistent local storage.">
+    <title>Algonive — Task Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== ANIMATED SPACE BACKGROUND ===== -->
+    <div class="space-bg" id="space-bg">
+        <canvas id="stars-canvas"></canvas>
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="earth-glow"></div>
+        <div class="lightning-wrap">
+            <svg class="lightning-svg" id="lightning-svg" viewBox="0 0 400 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path id="bolt-main" d="" stroke="url(#boltGrad)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path id="bolt-branch1" d="" stroke="url(#boltGrad2)" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+                <path id="bolt-branch2" d="" stroke="url(#boltGrad2)" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+                <defs>
+                    <linearGradient id="boltGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                        <stop offset="30%" stop-color="#c084fc" stop-opacity="1"/>
+                        <stop offset="70%" stop-color="#7c3aed" stop-opacity="0.8"/>
+                        <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.3"/>
+                    </linearGradient>
+                    <linearGradient id="boltGrad2" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.8"/>
+                        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.2"/>
+                    </linearGradient>
+                    <filter id="glow-filter">
+                        <feGaussianBlur stdDeviation="3" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+            </svg>
+        </div>
+        <div class="scan-line"></div>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATIONS ===== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ===== REMINDER BANNER ===== -->
+    <div id="reminder-banner" class="reminder-banner hidden">
+        <span class="reminder-icon">⚡</span>
+        <span id="reminder-text" class="reminder-text"></span>
+        <button class="reminder-close" onclick="closeReminderBanner()">✕</button>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html" class="logo-home-link" title="Back to Home">
+                    <div class="logo-orb">
+                        <span class="logo-bolt">⚡</span>
+                    </div>
+                </a>
+                <div class="logo-text">
+                    <span class="logo-brand">ALGONIVE</span>
+                    <span class="logo-tagline">TASK DASHBOARD</span>
+                </div>
+            </div>
+            <div class="dash-nav">
+                <a href="index.html" class="btn-home-nav">← Home</a>
+                <div class="header-clock" id="header-clock">00:00:00</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main" id="main">
+
+        <!-- STATS DASHBOARD ROW -->
+        <section class="stats-row">
+            <div class="stats-card sc-blue" onclick="setFilterById('all')">
+                <div class="sc-icon-wrap sc-icon-blue">📋</div>
+                <div class="sc-body">
+                    <div class="sc-num" id="count-total">0</div>
+                    <div class="sc-label">Total Tasks</div>
+                </div>
+                <div class="sc-bar"><div class="sc-bar-fill" id="bar-total" style="width:100%"></div></div>
+            </div>
+            <div class="stats-card sc-green" onclick="setFilterById('completed')">
+                <div class="sc-icon-wrap sc-icon-green">✅</div>
+                <div class="sc-body">
+                    <div class="sc-num" id="count-done">0</div>
+                    <div class="sc-label">Completed</div>
+                </div>
+                <div class="sc-bar"><div class="sc-bar-fill sc-fill-green" id="bar-done" style="width:0%"></div></div>
+            </div>
+            <div class="stats-card sc-yellow" onclick="setFilterById('pending')">
+                <div class="sc-icon-wrap sc-icon-yellow">⏳</div>
+                <div class="sc-body">
+                    <div class="sc-num" id="count-pending">0</div>
+                    <div class="sc-label">Pending</div>
+                </div>
+                <div class="sc-bar"><div class="sc-bar-fill sc-fill-yellow" id="bar-pending" style="width:0%"></div></div>
+            </div>
+            <div class="stats-card sc-red" onclick="setFilterById('overdue')">
+                <div class="sc-icon-wrap sc-icon-red">🔥</div>
+                <div class="sc-body">
+                    <div class="sc-num" id="count-overdue">0</div>
+                    <div class="sc-label">Overdue</div>
+                </div>
+                <div class="sc-bar"><div class="sc-bar-fill sc-fill-red" id="bar-overdue" style="width:0%"></div></div>
+            </div>
+            <div class="stats-card sc-cyan" onclick="setFilterById('upcoming')">
+                <div class="sc-icon-wrap sc-icon-cyan">🚀</div>
+                <div class="sc-body">
+                    <div class="sc-num" id="count-upcoming">0</div>
+                    <div class="sc-label">Upcoming</div>
+                </div>
+                <div class="sc-bar"><div class="sc-bar-fill sc-fill-cyan" id="bar-upcoming" style="width:0%"></div></div>
+            </div>
+            <div class="stats-card sc-purple" onclick="setFilterById('today')">
+                <div class="sc-icon-wrap sc-icon-purple">📅</div>
+                <div class="sc-body">
+                    <div class="sc-num" id="count-today">0</div>
+                    <div class="sc-label">Due Today</div>
+                </div>
+                <div class="sc-bar"><div class="sc-bar-fill sc-fill-purple" id="bar-today" style="width:0%"></div></div>
+            </div>
+        </section>
+
+        <!-- ADD TASK PANEL -->
+        <section class="panel add-panel glass-panel">
+            <div class="panel-hdr">
+                <div class="panel-hdr-icon">✦</div>
+                <h2 class="panel-title">Create New Task</h2>
+                <button class="panel-toggle" id="form-toggle" onclick="toggleForm()" title="Collapse/Expand">▲</button>
+            </div>
+            <form id="task-form" class="task-form" autocomplete="off">
+                <div class="form-grid">
+                    <div class="fg fg-full">
+                        <label class="flabel" for="task-title">Task Title <span class="req">*</span></label>
+                        <input class="finput" type="text" id="task-title" placeholder="e.g. Design landing page..." required maxlength="120">
+                        <div class="char-count" id="title-count">0 / 120</div>
+                    </div>
+                    <div class="fg fg-full">
+                        <label class="flabel" for="task-desc">Description</label>
+                        <textarea class="finput ftextarea" id="task-desc" placeholder="Add more context about this task..." rows="3" maxlength="600"></textarea>
+                        <div class="char-count" id="desc-count">0 / 600</div>
+                    </div>
+                    <div class="fg">
+                        <label class="flabel" for="task-due">Due Date &amp; Time <span class="req">*</span></label>
+                        <input class="finput" type="datetime-local" id="task-due" required>
+                    </div>
+                    <div class="fg">
+                        <label class="flabel" for="task-priority">Priority Level</label>
+                        <select class="finput fselect" id="task-priority">
+                            <option value="low">🟢 Low Priority</option>
+                            <option value="medium" selected>🟡 Medium Priority</option>
+                            <option value="high">🔴 High Priority</option>
+                        </select>
+                    </div>
+                    <div class="fg fg-full">
+                        <label class="flabel" for="task-tags">Tags <span class="tag-hint">(comma-separated)</span></label>
+                        <input class="finput" type="text" id="task-tags" placeholder="work, personal, design...">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost" onclick="clearForm()">
+                        <span>↺</span> Reset
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <span class="btn-spark">⚡</span>
+                        <span id="submit-label">Launch Task</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- CONTROLS -->
+        <section class="panel controls-panel glass-panel">
+            <div class="search-wrap">
+                <span class="search-ico">🔍</span>
+                <input class="search-input" type="text" id="search-input" placeholder="Search tasks by title, tag or description..." oninput="filterAndRender()">
+                <button class="search-clear" onclick="clearSearch()">✕</button>
+            </div>
+            <div class="filter-bar">
+                <div class="filter-tabs" id="filter-tabs">
+                    <button class="ftab active" data-filter="all" onclick="setFilter('all',this)">All <span class="tab-badge" id="tab-all">0</span></button>
+                    <button class="ftab" data-filter="pending" onclick="setFilter('pending',this)">Pending <span class="tab-badge" id="tab-pending">0</span></button>
+                    <button class="ftab" data-filter="completed" onclick="setFilter('completed',this)">Completed <span class="tab-badge tab-badge-green" id="tab-completed">0</span></button>
+                    <button class="ftab" data-filter="today" onclick="setFilter('today',this)">Today <span class="tab-badge tab-badge-purple" id="tab-today">0</span></button>
+                    <button class="ftab" data-filter="overdue" onclick="setFilter('overdue',this)">Overdue <span class="tab-badge tab-badge-red" id="tab-overdue">0</span></button>
+                    <button class="ftab" data-filter="upcoming" onclick="setFilter('upcoming',this)">Upcoming <span class="tab-badge tab-badge-cyan" id="tab-upcoming">0</span></button>
+                </div>
+                <div class="sort-wrap">
+                    <select class="finput fselect sort-sel" id="sort-select" onchange="filterAndRender()">
+                        <option value="created-desc">Newest First</option>
+                        <option value="created-asc">Oldest First</option>
+                        <option value="due-asc">Due: Earliest</option>
+                        <option value="due-desc">Due: Latest</option>
+                        <option value="priority">By Priority</option>
+                    </select>
+                    <button class="btn btn-danger-sm" onclick="openClearAllModal()">🗑 Clear All</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASK LIST -->
+        <section class="task-list-section">
+            <div id="task-list" class="task-list">
+                <!-- Tasks injected by JS -->
+            </div>
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">🚀</div>
+                <h3 class="empty-title">No Tasks Found</h3>
+                <p class="empty-sub">The cosmos awaits your first task. Launch one above!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-orb">⚡</div>
+                <div>
+                    <div class="footer-name">ALGONIVE TASK MANAGER</div>
+                    <div class="footer-sub">Manage your orbit. Conquer your cosmos.</div>
+                </div>
+            </div>
+            <div class="footer-stats-mini">
+                <div class="fsm-item"><span class="fsm-ico">📋</span><span id="footer-total">0</span> tasks total</div>
+                <div class="fsm-sep">·</div>
+                <div class="fsm-item"><span class="fsm-ico">✅</span><span id="footer-done">0</span> completed</div>
+                <div class="fsm-sep">·</div>
+                <div class="fsm-item"><span class="fsm-ico">⏳</span><span id="footer-pending">0</span> pending</div>
+            </div>
+            <div class="footer-copy">
+                <span>Built with ⚡ by <strong>Gaurav</strong></span>
+                <span class="footer-year" id="footer-year"></span>
+            </div>
+        </div>
+        <div class="footer-glow"></div>
+    </footer>
+
+    <!-- ===== EDIT MODAL ===== -->
+    <div id="edit-modal" class="modal-overlay hidden" onclick="closeModalOverlay(event,'edit-modal')">
+        <div class="modal-box glass-panel">
+            <div class="modal-hdr">
+                <h3 class="modal-title">✏️ Edit Task</h3>
+                <button class="modal-close" onclick="closeEditModal()">✕</button>
+            </div>
+            <form id="edit-form" class="task-form" autocomplete="off">
+                <input type="hidden" id="edit-task-id">
+                <div class="form-grid">
+                    <div class="fg fg-full">
+                        <label class="flabel">Title <span class="req">*</span></label>
+                        <input class="finput" type="text" id="edit-title" required maxlength="120">
+                    </div>
+                    <div class="fg fg-full">
+                        <label class="flabel">Description</label>
+                        <textarea class="finput ftextarea" id="edit-desc" rows="3" maxlength="600"></textarea>
+                    </div>
+                    <div class="fg">
+                        <label class="flabel">Due Date <span class="req">*</span></label>
+                        <input class="finput" type="datetime-local" id="edit-due" required>
+                    </div>
+                    <div class="fg">
+                        <label class="flabel">Priority</label>
+                        <select class="finput fselect" id="edit-priority">
+                            <option value="low">🟢 Low</option>
+                            <option value="medium">🟡 Medium</option>
+                            <option value="high">🔴 High</option>
+                        </select>
+                    </div>
+                    <div class="fg fg-full">
+                        <label class="flabel">Tags</label>
+                        <input class="finput" type="text" id="edit-tags">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span>💾</span> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== DELETE CONFIRM MODAL ===== -->
+    <div id="delete-modal" class="modal-overlay hidden" onclick="closeModalOverlay(event,'delete-modal')">
+        <div class="modal-box glass-panel confirm-box">
+            <div class="modal-hdr">
+                <h3 class="modal-title">🗑️ Delete Task</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+            </div>
+            <p class="confirm-msg">Are you sure you want to permanently delete this task?</p>
+            <div class="confirm-name" id="delete-task-name"></div>
+            <div class="form-actions">
+                <button class="btn btn-ghost" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CLEAR ALL CONFIRM MODAL ===== -->
+    <div id="clearall-modal" class="modal-overlay hidden" onclick="closeModalOverlay(event,'clearall-modal')">
+        <div class="modal-box glass-panel confirm-box">
+            <div class="modal-hdr">
+                <h3 class="modal-title">⚠️ Clear All Tasks</h3>
+                <button class="modal-close" onclick="closeClearAllModal()">✕</button>
+            </div>
+            <p class="confirm-msg">This will permanently delete <strong>ALL</strong> tasks and cannot be undone!</p>
+            <div class="form-actions">
+                <button class="btn btn-ghost" onclick="closeClearAllModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="clearAllTasks()">Yes, Delete All</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
